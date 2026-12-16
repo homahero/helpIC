@@ -300,10 +300,10 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5">
             <div class="rounded-2xl bg-slate-950 text-white p-3 sm:px-4 sm:py-3 border border-slate-800 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span id="banner-un" class="px-2.5 py-0.5 rounded-lg bg-[#c6f135] text-[#101a00] font-mono font-black text-xs sm:text-sm">UN 1017</span>
-                    <span id="banner-name" class="font-black text-sm sm:text-base">氯氣 (Chlorine)</span>
-                    <span id="banner-guide-badge" class="px-2 py-0.5 rounded-lg bg-orange-500/20 text-orange-300 font-bold text-xs border border-orange-500/40">GUIDE 124</span>
-                    <span id="banner-tih-badge" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-xs border border-emerald-500/40 flex items-center gap-1">
+                    <span id="banner-un" class="px-2.5 py-0.5 rounded-lg bg-[#c6f135] text-[#101a00] font-mono font-black text-xs sm:text-sm">UN 1971</span>
+                    <span id="banner-name" class="font-black text-sm sm:text-base">天然氣 (Natural gas, compressed)</span>
+                    <span id="banner-guide-badge" class="px-2 py-0.5 rounded-lg bg-orange-500/20 text-orange-300 font-bold text-xs border border-orange-500/40">GUIDE 115</span>
+                    <span id="banner-tih-badge" class="hidden px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-xs border border-emerald-500/40 flex items-center gap-1">
                         <i class="fa-solid fa-skull-crossbones text-[10px]"></i> TIH
                     </span>
                     <span id="banner-poly-badge" class="hidden px-2 py-0.5 rounded-lg bg-fuchsia-600 text-white font-black text-xs border border-yellow-300 flex items-center gap-1 poly-alert-ring">
@@ -313,11 +313,11 @@
                 <div class="grid grid-cols-3 gap-2 text-center sm:flex sm:items-center sm:gap-3">
                     <div class="bg-red-500/20 border border-red-500/40 rounded-xl px-2.5 py-1">
                         <div class="text-[10px] text-red-200">紅區隔離</div>
-                        <div id="hero-iid" class="text-sm font-black text-red-300 num">60 m</div>
+                        <div id="hero-iid" class="text-sm font-black text-red-300 num">100 m</div>
                     </div>
                     <div class="bg-orange-500/20 border border-orange-500/40 rounded-xl px-2.5 py-1">
                         <div class="text-[10px] text-orange-200">橘區下風</div>
-                        <div id="hero-pad" class="text-sm font-black text-orange-300 num">0.4 km</div>
+                        <div id="hero-pad" class="text-sm font-black text-orange-300 num">0.1 km</div>
                     </div>
                     <div class="bg-emerald-500/20 border border-emerald-500/40 rounded-xl px-2.5 py-1">
                         <div class="text-[10px] text-emerald-200">建議上風站</div>
@@ -405,7 +405,7 @@
                 <!-- Built-in Offline Quick Substance Chips -->
                 <div class="space-y-1.5 pt-2 border-t" style="border-color:var(--border-color)">
                     <div class="text-[11px] font-bold t-muted flex items-center gap-1.5">
-                        <i class="fa-solid fa-bolt text-amber-500"></i> 常見危害物質（離線秒查・紅點=TIH・⚡P=聚合爆炸）
+                        <i class="fa-solid fa-bolt text-amber-500"></i> 常見危害物質快選（離線秒查）
                     </div>
                     <div id="quick-chips" class="flex flex-wrap gap-1.5"></div>
                 </div>
@@ -1570,223 +1570,49 @@
         // =========================================================================
         const BUILTIN_SUBSTANCES = [
             {
-                un: "1017", cas: "7782-50-5", nameZh: "氯氣", nameEn: "Chlorine",
-                aliases: ["液氯", "漂白氣", "Cl2"],
-                hazardClass: "2.3", classColor: "from-emerald-600 to-teal-800", guide: "124", isTIH: true,
-                tih: { small: { iid: 60, day: 400, night: 1600 }, large: { iid: 500, day: 3000, night: 7900 } },
-                ppeShort: "正壓式 SCBA ＋ A 級全密閉化學防護衣",
+                un: "1971", cas: "8006-14-2 (甲烷 74-82-8)", nameZh: "天然氣", nameEn: "Natural gas, compressed",
+                aliases: ["CNG", "甲烷", "管線天然氣", "瓦斯", "CH4", "1972", "LNG"],
+                hazardClass: "2.1", classColor: "from-red-600 to-red-800", guide: "115", isTIH: false,
+                tih: { small: { iid: 100, day: 100, night: 100 }, large: { iid: 100, day: 800, night: 800 } },
+                ppeShort: "正壓式 SCBA ＋ 全套結構消防衣帽鞋（防靜電）",
                 prohibitions: [
-                    "禁止將水直接噴向洩漏口（遇水生成強腐蝕鹽酸）",
-                    "禁止穿戴一般消防衣進入熱區（無氣密防護力）",
-                    "禁止接觸可燃物或油類（強氧化劑易引發燃爆）"
+                    "禁止在切斷氣源前撲滅氣體火焰（防未燃氣雲蓄積氣爆）",
+                    "禁止任何明火、火花、靜電或未防爆電器進入警戒區",
+                    "禁止人員未配戴 SCBA 進入低窪或密閉蓄積區（防缺氧窒息）"
                 ],
-                ghs: ["急毒性(吸入)", "氧化性氣體", "腐蝕/刺激", "水環境危害"],
+                ghs: ["極度易燃氣體", "加壓氣體", "高濃度缺氧窒息"],
                 sds: {
-                    appearance: "黃綠色氣體，具強烈刺鼻漂白水味",
-                    vaporDensity: "2.48 (重於空氣，易積聚低窪)",
-                    idlh: "10 ppm", boiling: "-34.0 °C (不可燃/強氧化)",
-                    hazards: "吸入高濃度會迅速導致肺水腫、呼吸道嚴重灼傷甚至致命。屬強氧化劑，與可燃物或有機物接觸可能引發劇烈燃燒或爆炸。液態氯接觸皮膚造成嚴重凍傷。",
-                    firstAid: "立即移至新鮮空氣處。若呼吸停止立即施行人工呼吸(避免口對口接觸)。眼睛或皮膚接觸以大量清水沖洗至少20分鐘。即使無症狀亦需留院觀察遲發性肺水腫。",
-                    fire: "本身不燃，但會劇烈助燃。勿將水直接噴入洩漏口（遇水生成鹽酸與次氯酸）。使用霧狀水冷卻暴露於火場之鋼瓶，並從遠距離操作。",
-                    ppe: "進入熱區必須穿戴正壓式自給式空氣呼吸器 (SCBA) 及 A 級全密閉化學防護衣。一般消防衣無法提供足夠氣密保護。"
+                    appearance: "無色氣體（管線供氣常添加硫醇臭劑）",
+                    vaporDensity: "0.55 - 0.60 (輕於空氣，易向上飄散蓄積於屋頂)",
+                    idlh: "N/A (爆炸界限 LEL 5.0% - UEL 15.0%)",
+                    boiling: "-161.5 °C (閃火點 -188 °C / 自燃點 537 °C)",
+                    hazards: "極度易燃氣體！與空氣混合達 5%~15% 爆炸界限時遇微小火花即劇烈爆炸。本身無毒，但高濃度會排擠氧氣造成缺氧窒息。比空氣輕，易聚積於建築物天花板或高處。",
+                    firstAid: "迅速將傷患移至新鮮空氣處，保持呼吸道暢通。若呼吸停止立即施行人工呼吸並給予氧氣；若接觸低溫液化天然氣(LNG)凍傷，以溫水緩慢回溫切勿搓揉。",
+                    fire: "切斷氣源前切勿撲滅氣體火焰！使用無人固定砲塔大量水霧冷卻周圍受熱容器與建築，若儲槽安全閥作響或變色立即全向撤離 1600 公尺。",
+                    ppe: "穿戴正壓式自給式空氣呼吸器 (SCBA) 與全套結構消防防護裝備（注意：一般消防衣無法防止低溫液化氣體凍傷）。現場持續監測 LEL 可燃性氣體濃度。"
                 }
             },
             {
-                un: "1005", cas: "7664-41-7", nameZh: "無水氨 (氨氣)", nameEn: "Ammonia, anhydrous",
-                aliases: ["阿摩尼亞", "液氨", "NH3", "氨"],
-                hazardClass: "2.3", classColor: "from-emerald-600 to-cyan-800", guide: "125", isTIH: true,
-                tih: { small: { iid: 30, day: 100, night: 200 }, large: { iid: 150, day: 800, night: 2200 } },
-                ppeShort: "正壓式 SCBA ＋ 抗鹼 A 級氣密防護衣",
+                un: "1075", cas: "68476-85-7", nameZh: "液化石油氣", nameEn: "Liquefied petroleum gas (LPG)",
+                aliases: ["LPG", "桶裝瓦斯", "丙烷", "丁烷", "瓦斯", "1978"],
+                hazardClass: "2.1", classColor: "from-red-600 to-red-800", guide: "115", isTIH: false,
+                tih: { small: { iid: 100, day: 100, night: 100 }, large: { iid: 100, day: 800, night: 800 } },
+                ppeShort: "正壓式 SCBA ＋ 全套結構消防衣帽鞋（防閃燃與低溫凍傷）",
                 prohibitions: [
-                    "禁止在切斷氣源前撲滅氣體火焰（防氣爆）",
-                    "禁止讓含氨稀釋廢水直接排入河川或下水道",
-                    "禁止在密閉高濃度區域使用非防爆電器"
+                    "禁止在切斷氣源前撲滅洩漏氣體火焰（防回火與二次氣爆）",
+                    "禁止人員停留於下風低窪處或水溝旁（蒸氣比空氣重 1.5~2 倍）",
+                    "禁止靠近受火場烘烤之瓦斯鋼瓶或槽車（防 BLEVE 沸騰液體膨脹蒸氣爆炸）"
                 ],
-                ghs: ["急毒性(吸入)", "皮膚腐蝕", "易燃氣體(限範圍)", "水環境危害"],
+                ghs: ["極度易燃氣體", "加壓液化氣體", "BLEVE 爆裂危害"],
                 sds: {
-                    appearance: "無色氣體，極強烈刺鼻尿騷味",
-                    vaporDensity: "0.59 (輕於空氣，但低溫氣霧初期下沉)",
-                    idlh: "300 ppm", boiling: "-33.3 °C (爆炸界限 15-28%)",
-                    hazards: "具高度腐蝕性與刺激性，吸入導致喉頭痙攣、化學性肺炎與肺水腫。眼睛接觸可能導致失明。高濃度在密閉空間遇火源具爆炸風險。",
-                    firstAid: "迅速移至上風處新鮮空氣中。脫除受污染衣物，以大量清水沖洗皮膚與眼睛至少20分鐘。儘速送醫並給予氧氣治療。",
-                    fire: "切斷氣源前勿撲滅氣體火焰。以大量水霧冷卻周圍容器並驅散氨氣雲（氨極易溶於水），但須注意含氨廢水對水域之污染。",
-                    ppe: "穿戴正壓式 SCBA 與抗鹼性氣密化學防護衣 (A 級)。現場備妥氨氣偵測器。"
-                }
-            },
-            {
-                un: "1050", cas: "7647-01-0", nameZh: "氯化氫 (無水)", nameEn: "Hydrogen chloride, anhydrous",
-                aliases: ["鹽酸氣", "HCl", "無水鹽酸"],
-                hazardClass: "2.3", classColor: "from-teal-600 to-slate-800", guide: "125", isTIH: true,
-                tih: { small: { iid: 30, day: 200, night: 800 }, large: { iid: 250, day: 1800, night: 5200 } },
-                ppeShort: "正壓式 SCBA ＋ 耐強酸氣密化學防護衣",
-                prohibitions: [
-                    "禁止將水直接射向洩漏口（遇水形成劇烈強酸霧）",
-                    "禁止對灼傷皮膚使用鹼性化學中和劑",
-                    "禁止讓酸液接觸金屬（會產生易燃氫氣）"
-                ],
-                ghs: ["急毒性(吸入)", "嚴重皮膚腐蝕", "加壓氣體"],
-                sds: {
-                    appearance: "無色至微黃色氣體，遇潮濕空氣形成白色酸霧",
-                    vaporDensity: "1.27 (重於空氣)",
-                    idlh: "50 ppm", boiling: "-85.0 °C (不可燃)",
-                    hazards: "遇水立即形成強酸(鹽酸)，對眼睛、皮膚及呼吸道造成嚴重化學灼傷。遇多數金屬會產生易燃氫氣，具二次爆炸風險。",
-                    firstAid: "移至新鮮空氣處，保持呼吸道暢通。眼睛與皮膚立即以大量清水連續沖洗至少20分鐘，切勿嘗試化學中和。",
-                    fire: "不可燃，但火場高溫會使鋼瓶爆裂。勿將水直接射向洩漏處，可用水霧在下風處稀釋酸霧並防止廢水流入下水道。",
-                    ppe: "正壓式 SCBA 搭配耐強酸 A 級氣密化學防護衣。"
-                }
-            },
-            {
-                un: "1053", cas: "7783-06-4", nameZh: "硫化氫", nameEn: "Hydrogen sulfide",
-                aliases: ["臭蛋氣", "H2S", "沼氣毒"],
-                hazardClass: "2.3", classColor: "from-red-700 to-emerald-800", guide: "117", isTIH: true,
-                tih: { small: { iid: 100, day: 500, night: 1600 }, large: { iid: 500, day: 2900, night: 6400 } },
-                ppeShort: "正壓式 SCBA ＋ 防靜電化學防護裝備",
-                prohibitions: [
-                    "禁止未配戴 SCBA 進入坑道、污水槽或低窪處搶救",
-                    "禁止憑「沒聞到臭味」判斷安全（高濃度瞬間麻痺嗅覺）",
-                    "禁止切斷氣源前滅火或帶入任何點火源"
-                ],
-                ghs: ["極劇毒(吸入)", "極度易燃氣體", "水環境危害"],
-                sds: {
-                    appearance: "無色氣體，低濃度具臭雞蛋味（高濃度瞬間麻痺嗅覺！）",
-                    vaporDensity: "1.19 (重於空氣，易蓄積於坑道/下水道)",
-                    idlh: "100 ppm", boiling: "-60.3 °C (爆炸界限 4.0-44%)",
-                    hazards: "極劇毒且極易燃！高濃度吸入數秒內即導致嗅覺麻痺與呼吸中樞癱瘓倒地（敲倒效應）。常見於污水槽、溝渠與石化業。",
-                    firstAid: "切勿無防護盲目下坑搶救！配戴 SCBA 救出移至新鮮空氣處，立即給予高濃度氧氣並送醫。",
-                    fire: "燃燒產生有毒二氧化硫氣體。切斷氣源前不可滅火，遠距離水霧冷卻周圍容器。",
-                    ppe: "強制穿戴正壓式 SCBA 與防靜電防護裝備，使用四用氣體偵測器持續監測 H2S 與 LEL。"
-                }
-            },
-            {
-                un: "1079", cas: "7446-09-5", nameZh: "二氧化硫", nameEn: "Sulfur dioxide",
-                aliases: ["亞硫酸酐", "SO2", "硫磺氣"],
-                hazardClass: "2.3", classColor: "from-emerald-700 to-slate-800", guide: "125", isTIH: true,
-                tih: { small: { iid: 60, day: 400, night: 1600 }, large: { iid: 600, day: 4200, night: 9800 } },
-                ppeShort: "正壓式 SCBA ＋ 全面式 A 級氣密防護衣",
-                prohibitions: [
-                    "禁止將水直接噴入洩漏容器內部",
-                    "禁止搓揉液態二氧化硫造成之凍傷皮膚",
-                    "禁止人員停留於低窪處（蒸氣遠重於空氣）"
-                ],
-                ghs: ["急毒性(吸入)", "皮膚腐蝕/刺激", "加壓氣體"],
-                sds: {
-                    appearance: "無色氣體，具窒息性硫磺刺鼻味",
-                    vaporDensity: "2.26 (重於空氣，沿地面擴散)",
-                    idlh: "100 ppm", boiling: "-10.0 °C (不可燃)",
-                    hazards: "劇毒吸入性氣體，遇黏膜水分生成亞硫酸造成呼吸道痙攣與肺水腫。液態洩漏接觸皮膚導致凍傷。",
-                    firstAid: "移離污染區至新鮮空氣處，給予氧氣。受凍傷處以溫水緩慢回溫，切勿搓揉，立即送醫。",
-                    fire: "不可燃。使用水霧冷卻火場附近容器，避免水直接進入洩漏容器。",
-                    ppe: "正壓式 SCBA 及全面式 A 級氣密防護衣。"
-                }
-            },
-            {
-                un: "1076", cas: "75-44-5", nameZh: "光氣 (碳醯氯)", nameEn: "Phosgene",
-                aliases: ["碳醯氯", "COCl2", "二氯氧化碳"],
-                hazardClass: "2.3", classColor: "from-red-700 to-rose-950", guide: "125", isTIH: true,
-                tih: { small: { iid: 150, day: 1100, night: 4200 }, large: { iid: 1000, day: 8000, night: 11000 } },
-                ppeShort: "強制 A 級全密閉氣密防護衣 ＋ 正壓式 SCBA",
-                prohibitions: [
-                    "禁止讓疑似暴露者走動（須絕對臥床防遲發肺水腫）",
-                    "禁止直接噴水於液態光氣上",
-                    "禁止因初期無症狀就放行傷患（須留院觀察24-48小時）"
-                ],
-                ghs: ["極劇毒(吸入)", "皮膚腐蝕", "加壓氣體"],
-                sds: {
-                    appearance: "無色氣體，低濃度似發霉乾草味",
-                    vaporDensity: "3.4 (遠重於空氣，極易滯留低處)",
-                    idlh: "2 ppm", boiling: "8.2 °C (不可燃)",
-                    hazards: "極高毒性肺部傷害劑！初期症狀可能不明顯，但 4 至 24 小時內會引發致命性遲發性肺水腫。",
-                    firstAid: "所有疑似暴露者必須絕對臥床休息（避免耗氧）並強制送醫觀察至少24-48小時，及早給予氧氣。",
-                    fire: "不可燃，但遇高熱分解出有毒氯化氫與一氧化碳。切勿直接噴水於液態光氣上。",
-                    ppe: "強制穿戴最高等級 A 級氣密防護衣與正壓式 SCBA。"
-                }
-            },
-            {
-                un: "1051", cas: "74-90-8", nameZh: "氰化氫 (無水/穩定)", nameEn: "Hydrogen cyanide, stabilized",
-                aliases: ["氫氰酸", "山埃", "HCN", "普魯士酸"],
-                hazardClass: "6.1", classColor: "from-purple-700 to-slate-900", guide: "117", isTIH: true,
-                tih: { small: { iid: 60, day: 300, night: 1300 }, large: { iid: 400, day: 2100, night: 6400 } },
-                ppeShort: "正壓式 SCBA ＋ 防皮膚吸收 A 級防護衣",
-                prohibitions: [
-                    "禁止對傷患施行口對口人工呼吸（防救護員中毒）",
-                    "禁止在切斷氣源前撲滅火焰或帶入任何火源",
-                    "禁止未穿戴防滲透防護衣接觸液體（會經皮膚致命）"
-                ],
-                ghs: ["極劇毒(吸入/皮膚)", "極度易燃液體", "水環境危害"],
-                sds: {
-                    appearance: "無色液體或氣體，具微弱苦杏仁味",
-                    vaporDensity: "0.94 (接近空氣)",
-                    idlh: "50 ppm", boiling: "25.7 °C (閃火點 -17.8 °C)",
-                    hazards: "極劇毒且極易燃！經由吸入或皮膚吸收迅速阻斷細胞呼吸，數分鐘內可致死。未穩定時可能發生劇烈聚合爆炸。",
-                    firstAid: "急救人員須嚴格防護！立即移至空氣流通處，儘速由醫療人員施打氰化物解毒劑 (Hydroxocobalamin)。",
-                    fire: "極易燃，火焰呈淡藍色。遠距離以水霧冷卻槽體，使用抗酒精泡沫或乾粉滅火。",
-                    ppe: "正壓式 SCBA 與防滲透 A 級防護衣（防皮膚吸收）。"
-                }
-            },
-            {
-                un: "1052", cas: "7664-39-3", nameZh: "無水氟化氫 (氫氟酸)", nameEn: "Hydrogen fluoride, anhydrous",
-                aliases: ["化骨水", "HF", "氫氟酸", "氟化氫"],
-                hazardClass: "8", classColor: "from-slate-700 to-red-900", guide: "125", isTIH: true,
-                tih: { small: { iid: 30, day: 200, night: 700 }, large: { iid: 300, day: 2100, night: 5200 } },
-                ppeShort: "耐氫氟酸 A 級氣密防護衣 ＋ 正壓式 SCBA（備鈣凝膠）",
-                prohibitions: [
-                    "禁止忽視輕微皮膚接觸（極小面積亦可能致低血鈣猝死）",
-                    "禁止徒手觸碰傷患污染衣物（須雙層防護手套並塗抹鈣凝膠）",
-                    "禁止將水直接射入洩漏容器並嚴防含氟廢水外流"
-                ],
-                ghs: ["極劇毒(吸入/皮膚)", "嚴重皮膚腐蝕", "致命低血鈣風險"],
-                sds: {
-                    appearance: "無色發煙液體或氣體，刺鼻酸味",
-                    vaporDensity: "0.7 (低溫會聚合形成重氣霧)",
-                    idlh: "30 ppm", boiling: "19.5 °C (不可燃)",
-                    hazards: "俗稱「化骨水」！氟離子會穿透皮膚深層螯合血鈣，極小面積皮膚接觸即可能導致致命性低血鈣與心律不整。",
-                    firstAid: "立即大量清水沖洗至少15分鐘，並儘速塗抹 2.5% 葡萄糖酸鈣凝膠 (Calcium Gluconate Gel)！同步通知醫院準備靜脈鈣劑。",
-                    fire: "不可燃。勿將水直接射入洩漏容器，遠距離水霧稀釋酸霧並確實圍堵含氟廢水。",
-                    ppe: "強制穿戴耐氫氟酸 A 級氣密防護衣與正壓式 SCBA，現場應備妥葡萄糖酸鈣凝膠。"
-                }
-            },
-            {
-                un: "1040", cas: "75-21-8", nameZh: "環氧乙烷", nameEn: "Ethylene oxide",
-                aliases: ["EO", "氧化乙烯", "C2H4O"],
-                hazardClass: "2.3", classColor: "from-red-600 to-orange-700", guide: "119P", isTIH: true, hasPolymerization: true,
-                tih: { small: { iid: 30, day: 100, night: 400 }, large: { iid: 200, day: 1200, night: 3800 } },
-                ppeShort: "正壓式 SCBA ＋ 防靜電化學防護衣",
-                prohibitions: [
-                    "禁止在切斷氣源前滅火（爆炸上限100%，無氧亦爆）",
-                    "禁止接近異常升溫儲槽（具劇烈聚合爆炸風險 P）",
-                    "禁止繼續穿著受污染皮鞋或手套（易滲入遲發灼傷）"
-                ],
-                ghs: ["極度易燃氣體", "致癌性", "急毒性(吸入)", "自聚合爆炸"],
-                sds: {
-                    appearance: "無色氣體，具乙醚甜味",
-                    vaporDensity: "1.49 (重於空氣)",
-                    idlh: "800 ppm", boiling: "10.7 °C (爆炸界限 3%-100%!)",
-                    hazards: "極度危險！即使無氧環境下也能自行分解爆炸。具致癌性與劇烈聚合反應風險 (Guide 119P)。",
-                    firstAid: "立即脫除污染衣物（滲入皮革鞋靴易造成遲發灼傷），清水沖洗並移至新鮮空氣處送醫。",
-                    fire: "除非能切斷氣源，否則勿滅火。遠距離大量灑水冷卻儲槽，並防範 BLEVE 爆炸（撤離半徑至少 1600m）。",
-                    ppe: "正壓式 SCBA；洩漏處置使用防靜電 A/B 級化學防護衣。"
-                }
-            },
-            {
-                un: "1830", cas: "7664-93-9", nameZh: "硫酸 (>51%)", nameEn: "Sulfuric acid",
-                aliases: ["濃硫酸", "H2SO4", "磺強水"],
-                hazardClass: "8", classColor: "from-slate-700 to-zinc-900", guide: "137", isTIH: false,
-                tih: { small: { iid: 50, day: 200, night: 300 }, large: { iid: 100, day: 500, night: 800 } },
-                ppeShort: "耐強酸化學防護衣 ＋ 防酸面罩 ＋ 正壓式 SCBA",
-                prohibitions: [
-                    "禁止將水直接射入濃硫酸槽或液池（劇烈放熱噴濺）",
-                    "禁止使用木屑或有機物吸收酸液（強脫水易引燃）",
-                    "禁止用鹼性物質直接塗抹傷口中和（放熱加重灼傷）"
-                ],
-                ghs: ["嚴重皮膚腐蝕", "嚴重眼損傷", "禁水放熱"],
-                sds: {
-                    appearance: "無色至微黃色油狀黏稠液體",
-                    vaporDensity: "3.4 (酸霧重於空氣)",
-                    idlh: "15 mg/m³", boiling: "290 °C (不可燃/強脫水劑)",
-                    hazards: "強腐蝕性與強脫水性！與水混合會劇烈放熱噴濺，與金屬接觸產生易燃氫氣。",
-                    firstAid: "先拭去多餘酸液，再以大量流動清水持續沖洗至少30分鐘，同時脫除污染衣物，立即送醫。",
-                    fire: "嚴禁將水直接射入濃硫酸槽中！小火用乾粉、二氧化碳或蘇打灰。",
-                    ppe: "耐強酸化學防護衣 (B/C 級)、防酸面罩、橡膠手套及正壓式 SCBA（有酸霧時）。"
+                    appearance: "無色氣體（商用添加乙硫醇具明顯瓦斯臭味）",
+                    vaporDensity: "1.5 - 2.0 (重於空氣！易沿地面與水溝擴散)",
+                    idlh: "2000 ppm (爆炸界限 LEL 1.8% - UEL 9.5%)",
+                    boiling: "-42 °C 至 -0.5 °C (閃火點 -104 °C)",
+                    hazards: "極度易燃！氣態比空氣重，洩漏後會沿地面低窪處、水溝擴散至遠處火源引發閃燃回火。受火場高熱烘烤之鋼瓶或槽車極易發生致命 BLEVE 爆炸與火球。",
+                    firstAid: "立即移至上風處新鮮空氣中，評估燒燙傷或低溫液體凍傷。凍傷部位以溫水緩慢回溫、切勿搓揉或直接熱敷，儘速送醫。",
+                    fire: "切斷氣源前不可滅火！從最大安全距離以無人砲塔大量水霧冷卻鋼瓶/槽體（特別是液相上半部氣相空間），槽車起火立即撤離 1600 公尺。",
+                    ppe: "必須配戴正壓式 SCBA 與全套結構消防衣帽鞋，消除所有點火源與靜電，持續以四用氣體偵測器監測 LEL。"
                 }
             },
             {
@@ -2170,7 +1996,7 @@
             window.addEventListener("offline", updateNetworkStatus);
 
             if (timelineLogs.length === 0) {
-                addTimelineLog("啟動 First IC 化災指揮助手，預設載入 UN 1017 氯氣", "info", true);
+                addTimelineLog("啟動 First IC 化災指揮助手，預設載入 UN " + BUILTIN_SUBSTANCES[0].un + " " + BUILTIN_SUBSTANCES[0].nameZh, "info", true);
             } else {
                 renderTimeline();
             }
@@ -3092,8 +2918,10 @@
                 const actionsHtml = r.actions.map(function (a) { return '<li>' + escapeHtml(a) + '</li>'; }).join("");
                 const unsHtml = r.uns.map(function (u) {
                     const s = BUILTIN_SUBSTANCES.find(function (x) { return x.un === u; });
-                    if (!s) return "";
-                    return '<button onclick=\'selectSubstanceByUN("' + escapeHtml(u) + '")\' class="px-2 py-1 rounded-lg bg-orange-600 text-white text-[11px] font-bold cursor-pointer">帶入 UN ' + escapeHtml(u) + ' ' + escapeHtml(s.nameZh) + '</button>';
+                    if (s) {
+                        return '<button onclick=\'selectSubstanceByUN("' + escapeHtml(u) + '")\' class="px-2 py-1 rounded-lg bg-orange-600 text-white text-[11px] font-bold cursor-pointer">帶入 UN ' + escapeHtml(u) + ' ' + escapeHtml(s.nameZh) + '</button>';
+                    }
+                    return '<button onclick=\'fetchGoogleGroundedData("UN ' + escapeHtml(u) + '")\' class="px-2 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold cursor-pointer"><i class="fa-brands fa-google mr-1"></i>檢索 UN ' + escapeHtml(u) + '</button>';
                 }).join("");
                 return '<div class="t-tile rounded-xl p-3 space-y-1.5 ' + borderCls + '">' +
                     '<div class="flex items-center justify-between gap-2 flex-wrap">' +
